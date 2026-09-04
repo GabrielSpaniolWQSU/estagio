@@ -1,0 +1,2 @@
+import {Injectable} from '@angular/core';import {Router} from '@angular/router';import {of,tap} from 'rxjs';
+@Injectable({providedIn:'root'}) export class AuthService {constructor(private router:Router){}login(email:string,senha:string){return of({nome:'Coordenador',perfil:'ADMIN'}).pipe(tap(r=>localStorage.setItem('sessao',JSON.stringify(r))))}get sessao():any{try{return JSON.parse(localStorage.getItem('sessao')||'null')}catch{return null}}get admin(){return this.sessao?.perfil==='ADMIN'}logout(){localStorage.removeItem('sessao');this.router.navigateByUrl('/login')}}
